@@ -135,6 +135,7 @@ jobs:
           fi
           pyinstaller --noconsole --onefile --name "YeReplacer" \
             $ICON_ARG \
+            --exclude-module pkg_resources \
             --add-data "assets;assets" \
             main.py
           mv dist/YeReplacer.exe "dist/${{ matrix.out_file }}"
@@ -152,6 +153,7 @@ jobs:
           fi
           pyinstaller --noconsole --windowed --name "YeReplacer" \
             $ICON_ARG \
+            --exclude-module pkg_resources \
             --add-data "assets:assets" \
             main.py
           hdiutil create -volname "YeReplacer" -srcfolder "dist/YeReplacer.app" -ov -format UDZO "dist/${{ matrix.out_file }}"
@@ -162,6 +164,7 @@ jobs:
           QT_API: ${{ matrix.qt_api }}
         run: |
           pyinstaller --noconsole --onefile --name "YeReplacer" \
+            --exclude-module pkg_resources \
             --add-data "assets:assets" \
             main.py
           chmod +x dist/YeReplacer
