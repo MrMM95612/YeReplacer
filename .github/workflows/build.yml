@@ -58,7 +58,7 @@ jobs:
             artifact_name: YeReplacer-Windows-ARM64
             out_file: YeReplacer-Windows-ARM64.exe
 
-          - os: macos-14
+          - os: macos-15
             arch: arm64
             py_ver: "3.11"
             req_file: requirements-pyside6.txt
